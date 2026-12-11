@@ -1,0 +1,176 @@
+config-version: 1
+
+settings:
+  # Seconds a player has to hold a hill alone to win. A zone can set its own time with /koth setcapture.
+  capture-seconds: 180
+  # An event ends with no winner after this many minutes. 0 = it runs until someone captures or /koth stop.
+  max-duration-minutes: 30
+  # true: the capper starts over when they step out.
+  # false: they keep their time if they come back before anyone else takes the hill.
+  reset-on-leave: true
+  # Players in these game modes don't capture and don't contest.
+  ignored-gamemodes: [SPECTATOR, CREATIVE]
+  # Players also need rexkoth.capture, which everyone has by default.
+  # short = 1.5K / 2.3M, full = 1,500 / 2,300,000
+  number-format: short
+  # How money looks in messages. {amount} is the formatted number.
+  currency-format: "${amount}"
+  # Lines shown by /koth top
+  top-size: 10
+  # How {next_time} looks. Java DateTimeFormatter pattern.
+  date-format: "EEE HH:mm"
+
+schedule:
+  enabled: true
+  # Time zone for the times below, like Europe/Bucharest. Empty = the server's time zone.
+  timezone: ""
+  # A scheduled event is skipped when fewer players than this are online.
+  min-players: 2
+  # Seconds before a scheduled event to announce it.
+  announce-before: [900, 300, 60, 10]
+  # zone: a zone name, or random to pick any zone.
+  # days: daily, weekdays, weekends, or day names (monday, tue, ...).
+  # times: 24 hour clock.
+  # duration: minutes before the event ends with no winner. 0 = settings.max-duration-minutes.
+  events:
+    - zone: random
+      days: [daily]
+      times: ["18:00", "21:00"]
+      duration: 0
+
+rewards:
+  # Vault money for the winner. 0 = none. Needs Vault and an economy plugin.
+  money: 0
+  # Run from the console when someone captures. {player} = winner, {uuid} = their UUID, {koth} = zone name.
+  # A zone can have its own rewards in zones.yml (rewards.money and rewards.commands).
+  # RexCrates example: "rexcrates give {player} koth 1"
+  commands:
+    - "give {player} diamond 5"
+
+bossbar:
+  enabled: true
+  # all = everyone online, world = only players in the hill's world
+  show-to: all
+  # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  color: YELLOW
+  contested-color: RED
+  # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+  overlay: PROGRESS
+  idle: "<gold>KOTH <white>{koth}</white> <dark_gray>| <gray>Nobody is capturing <dark_gray>| <gray>Ends in <white>{event_left}"
+  capturing: "<gold>{capper} <gray>is capturing <white>{koth}</white> <dark_gray>| <yellow>{left}"
+  contested: "<red>{koth} is contested! <dark_gray>| <gray>{capper} <yellow>{left}"
+
+actionbar:
+  enabled: true
+  # Shown to the player who is capturing.
+  capper: "<yellow>Capturing <white>{koth}</white>: <green>{left}</green> left"
+  # Shown to players in the hill while more than one stands in it.
+  contested: "<red>The hill is contested. Push them out!"
+
+broadcast:
+  capture-started: true
+  capture-lost: true
+  contested: false
+
+wand:
+  material: BLAZE_ROD
+  name: "<gold>KOTH Wand"
+  lore:
+    - "<gray>Left click a block: <white>corner 1"
+    - "<gray>Right click a block: <white>corner 2"
+    - "<gray>Then run <white>/koth create <name>"
+
+# Use vanilla sound keys, for example entity.player.levelup
+sounds:
+  start:
+    enabled: true
+    sound: block.bell.use
+    volume: 1.0
+    pitch: 1.0
+  announce:
+    enabled: true
+    sound: block.note_block.pling
+    volume: 1.0
+    pitch: 1.2
+  captured:
+    enabled: true
+    sound: ui.toast.challenge_complete
+    volume: 1.0
+    pitch: 1.0
+
+messages:
+  prefix: "<dark_gray>[<gold>KOTH</gold>]</dark_gray> "
+  none: "None"
+  random: "Random"
+  # Shown for {event_left} when an event has no time limit.
+  no-limit: "no limit"
+  help-header: "<prefix><white>RexKoth"
+  help:
+    - "<gray>/koth <dark_gray>- <gray>show the running KOTH"
+    - "<gray>/koth list <dark_gray>- <gray>all hills"
+    - "<gray>/koth next <dark_gray>- <gray>next scheduled KOTH"
+    - "<gray>/koth stats [player] <dark_gray>- <gray>KOTH stats"
+    - "<gray>/koth top <dark_gray>- <gray>most captures"
+  help-admin:
+    - "<gray>/koth start <zone|random> [minutes] <dark_gray>- <gray>start an event"
+    - "<gray>/koth stop <dark_gray>- <gray>stop the event, no winner"
+    - "<gray>/koth wand <dark_gray>- <gray>get the selection wand"
+    - "<gray>/koth pos1 <dark_gray>/ <gray>pos2 <dark_gray>- <gray>set a corner where you stand"
+    - "<gray>/koth create <name> <dark_gray>- <gray>make a hill from your corners"
+    - "<gray>/koth setarea <name> <dark_gray>- <gray>move a hill to your corners"
+    - "<gray>/koth delete <name> <dark_gray>- <gray>delete a hill"
+    - "<gray>/koth setcapture <name> <seconds> <dark_gray>- <gray>capture time, 0 = default"
+    - "<gray>/koth setname <name> <display name> <dark_gray>- <gray>name shown in messages"
+    - "<gray>/koth tp <name> <dark_gray>- <gray>go to a hill"
+    - "<gray>/koth reload <dark_gray>- <gray>reload config.yml and zones.yml"
+  no-permission: "<prefix><red>You don't have permission to do that."
+  players-only: "<prefix><red>Only a player can do that."
+  reload: "<prefix><green>RexKoth reloaded. {zones} zone(s) loaded."
+  unknown-zone: "<prefix><red>There is no zone called <white>{zone}<red>."
+  no-zones: "<prefix><red>No zones yet. Make one with <white>/koth wand</white> and <white>/koth create <name></white>."
+  usage-start: "<prefix><gray>Use <white>/koth start <zone|random> [minutes]<gray>."
+  usage-create: "<prefix><gray>Use <white>/koth create <name><gray>."
+  usage-zone: "<prefix><gray>Use <white>/koth {sub} <name><gray>."
+  usage-setcapture: "<prefix><gray>Use <white>/koth setcapture <name> <seconds><gray>."
+  usage-setname: "<prefix><gray>Use <white>/koth setname <name> <display name><gray>."
+  invalid-number: "<prefix><red>{input} is not a valid number."
+  invalid-name: "<prefix><red>Zone names can use letters, numbers, - and _ only."
+  already-running: "<prefix><red>{koth} is already running. Stop it with <white>/koth stop</white> first."
+  not-running: "<prefix><gray>No KOTH is running."
+  zone-exists: "<prefix><red>A zone called <white>{zone}</white> already exists."
+  zone-running: "<prefix><red>{zone} is running right now. Stop it first."
+  need-corners: "<prefix><red>Set both corners first with the wand or <white>/koth pos1</white> and <white>/koth pos2</white>."
+  corners-worlds: "<prefix><red>Both corners have to be in the same world."
+  corner-set: "<prefix><gray>Corner <white>{corner}</white> set to <white>{x}, {y}, {z}</white> in <white>{world}</white>."
+  wand-given: "<prefix><gray>Left click a block for corner 1 and right click for corner 2."
+  zone-created: "<prefix><green>Created <white>{zone}</white> ({size} blocks). Start it with <white>/koth start {zone}</white>."
+  zone-moved: "<prefix><green>Moved <white>{zone}</white> to your corners ({size} blocks)."
+  zone-deleted: "<prefix><gray>Deleted <white>{zone}</white>."
+  capture-set: "<prefix><gray>{zone} now takes <white>{time}</white> to capture."
+  name-set: "<prefix><gray>{zone} now shows as <white>{display}</white>."
+  teleported: "<prefix><gray>Sent you to <white>{koth}</white>."
+  teleport-failed: "<prefix><red>Could not send you to {koth}. Is the world {world} loaded?"
+  stopped: "<prefix><gray>You stopped <white>{koth}</white>."
+  status-idle: "<prefix><white>{koth}</white> <gray>is running. Nobody is capturing. Ends in <white>{event_left}</white>."
+  status-capturing: "<prefix><white>{koth}</white> <gray>is running. <white>{capper}</white> needs <yellow>{left}</yellow> more. Ends in <white>{event_left}</white>."
+  status-location: "<gray>Location: <white>{world} {x}, {y}, {z}"
+  list-header: "<prefix><white>Zones"
+  list-line: "<dark_gray> - <white>{koth} <gray>({zone}) <dark_gray>| <gray>{world} {x}, {y}, {z} <dark_gray>| <gray>capture {time}"
+  next: "<prefix><gray>Next KOTH: <white>{koth}</white> on <white>{next_time}</white>, in <white>{next_in}</white>."
+  next-none: "<prefix><gray>No KOTH is scheduled."
+  stats: "<prefix><white>{player}<gray>: <white>{captures}</white> capture(s), <white>{time}</white> spent capturing, in <white>{events}</white> event(s)."
+  stats-none: "<prefix><gray>{player} has no KOTH stats yet."
+  top-header: "<prefix><white>Most KOTH captures"
+  top-line: "<yellow>#{rank} <white>{player} <dark_gray>- <white>{captures}"
+  top-empty: "<prefix><gray>Nobody has captured a hill yet."
+  # Broadcasts
+  broadcast-start: "<prefix><white>{koth}</white> <gray>has started! Stand in the hill alone for <white>{time}</white> to win. <gray>({x}, {y}, {z})"
+  broadcast-announce: "<prefix><white>{koth}</white> <gray>starts in <white>{time}</white>."
+  broadcast-not-enough: "<prefix><gray>{koth} was skipped. It needs <white>{min}</white> players online."
+  broadcast-capturing: "<prefix><white>{player}</white> <gray>is capturing <white>{koth}</white>!"
+  broadcast-lost: "<prefix><white>{player}</white> <gray>lost control of <white>{koth}</white>."
+  broadcast-contested: "<prefix><red>{koth} is contested!"
+  broadcast-captured: "<prefix><gold>{player}</gold> <gray>captured <white>{koth}</white>!"
+  broadcast-ended: "<prefix><gray>{koth} ended with no winner."
+  broadcast-stopped: "<prefix><gray>{koth} was stopped by staff."
+  reward-money: "<prefix><green>You got {amount} for capturing {koth}."
