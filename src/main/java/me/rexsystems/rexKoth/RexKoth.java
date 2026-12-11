@@ -10,12 +10,15 @@ import me.rexsystems.rexKoth.koth.Wand;
 import me.rexsystems.rexKoth.koth.ZoneStore;
 import me.rexsystems.rexKoth.listener.KothListener;
 import me.rexsystems.rexKoth.papi.RexKothPlaceholders;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 
 public final class RexKoth extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36007;
 
     private ConfigManager configManager;
     private KothManager koth;
@@ -51,6 +54,7 @@ public final class RexKoth extends JavaPlugin {
         }
 
         koth.begin();
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexKoth enabled with " + zones.all().size() + " zone(s).");
     }
 
