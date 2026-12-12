@@ -1,0 +1,10 @@
+{
+  "title": "RexKoth",
+  "slug": "rexkoth",
+  "summary": "King of the Hill events for Paper, Purpur and Folia. Mark a hill, schedule it or start it by hand; the first player to hold it alone wins.",
+  "categories": [
+    "minigame",
+    "adventure"
+  ],
+  "min_game_version": "1.21"
+}
