@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexKoth logo" width="128">
+</p>
+
 # RexKoth
 
 King of the Hill events for Paper, Purpur, and Folia. Mark a hill with the wand, schedule it or start it by hand, and the first player to hold it alone for the capture time wins.
