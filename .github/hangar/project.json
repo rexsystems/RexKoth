@@ -1,0 +1,26 @@
+{
+  "name": "RexKoth",
+  "repo": "rexsystems/RexKoth",
+  "description": "King of the Hill events with scheduled captures, boss bars and rewards",
+  "category": "games",
+  "keywords": [
+    "koth",
+    "events",
+    "pvp",
+    "capture"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
